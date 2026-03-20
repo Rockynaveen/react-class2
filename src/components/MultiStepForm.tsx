@@ -9,7 +9,6 @@ const StepperForm = () => {
         email: "",
     });
 
-    // Handle input
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -17,7 +16,7 @@ const StepperForm = () => {
         });
     };
 
-    // Navigation
+  
     const nextStep = () => setStep(step + 1);
     const prevStep = () => setStep(step - 1);
 
@@ -28,10 +27,8 @@ const StepperForm = () => {
                 <div className="sf-card">
                     <h2>Multi-Step Form</h2>
 
-                    {/* Step Indicator */}
                     <p className="sf-step">Step {step} of 3</p>
 
-                    {/* Step 1 */}
                     {step === 1 && (
                         <div>
                             <label>Name</label>
@@ -48,7 +45,6 @@ const StepperForm = () => {
                         </div>
                     )}
 
-                    {/* Step 2 */}
                     {step === 2 && (
                         <div>
                             <label>Email</label>
@@ -69,7 +65,6 @@ const StepperForm = () => {
                         </div>
                     )}
 
-                    {/* Step 3 (Review) */}
                     {step === 3 && (
                         <div>
                             <h3>Review Details</h3>

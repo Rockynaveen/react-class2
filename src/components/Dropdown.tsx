@@ -17,16 +17,16 @@ const DependentDropdown = () => {
     const [state, setState] = useState("");
     const [city, setCity] = useState("");
 
-    // Handlers
+
     const handleCountry = (e) => {
         setCountry(e.target.value);
-        setState(""); // reset
-        setCity("");  // reset
+        setState(""); 
+        setCity("");  
     };
 
     const handleState = (e) => {
         setState(e.target.value);
-        setCity(""); // reset
+        setCity(""); 
     };
 
     return (
@@ -34,7 +34,7 @@ const DependentDropdown = () => {
             <div className="dd-card">
                 <h2>Dependent Dropdowns</h2>
 
-                {/* Country */}
+           
                 <select value={country} onChange={handleCountry}>
                     <option value="">Select Country</option>
                     {Object.keys(data).map((c) => (
@@ -42,7 +42,7 @@ const DependentDropdown = () => {
                     ))}
                 </select>
 
-                {/* State */}
+            
                 <select
                     value={state}
                     onChange={handleState}
@@ -55,7 +55,7 @@ const DependentDropdown = () => {
                         ))}
                 </select>
 
-                {/* City */}
+          
                 <select
                     value={city}
                     onChange={(e) => setCity(e.target.value)}

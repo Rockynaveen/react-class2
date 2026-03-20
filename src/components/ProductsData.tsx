@@ -10,7 +10,6 @@ const productsData = [
 const ShoppingCart = () => {
     const [cart, setCart] = useState([]);
 
-    // Add to cart
     const handleAdd = (product) => {
         const exists = cart.find((item) => item.id === product.id);
 
@@ -27,7 +26,6 @@ const ShoppingCart = () => {
         }
     };
 
-    // Increase qty
     const increaseQty = (id) => {
         setCart(
             cart.map((item) =>
@@ -36,7 +34,6 @@ const ShoppingCart = () => {
         );
     };
 
-    // Decrease qty
     const decreaseQty = (id) => {
         setCart(
             cart
@@ -49,12 +46,10 @@ const ShoppingCart = () => {
         );
     };
 
-    // Remove item
     const removeItem = (id) => {
         setCart(cart.filter((item) => item.id !== id));
     };
 
-    // Total price
     const total = cart.reduce(
         (acc, item) => acc + item.price * item.qty,
         0
@@ -65,7 +60,7 @@ const ShoppingCart = () => {
             <div className="cart-card">
                 <h2>Shopping Cart</h2>
 
-                {/* Products */}
+             
                 <h3>Products</h3>
                 {productsData.map((p) => (
                     <div key={p.id} className="product">
@@ -74,7 +69,7 @@ const ShoppingCart = () => {
                     </div>
                 ))}
 
-                {/* Cart Items */}
+              
                 <h3>Cart</h3>
                 {cart.length === 0 && <p>No items in cart</p>}
 
@@ -94,8 +89,6 @@ const ShoppingCart = () => {
                         </div>
                     </div>
                 ))}
-
-                {/* Total */}
                 <h3>Total: ₹{total}</h3>
             </div>
         </div>

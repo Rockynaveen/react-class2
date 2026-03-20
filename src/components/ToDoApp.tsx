@@ -5,7 +5,6 @@ const TodoApp = () => {
     const [task, setTask] = useState("");
     const [todos, setTodos] = useState([]);
 
-    // Add task
     const handleAdd = () => {
         if (!task.trim()) return;
 
@@ -16,26 +15,22 @@ const TodoApp = () => {
         setTask("");
     };
 
-    // Delete
     const handleDelete = (index) => {
         setTodos(todos.filter((_, i) => i !== index));
     };
 
-    // Toggle complete
     const handleToggle = (index) => {
         const updated = [...todos];
         updated[index].completed = !updated[index].completed;
         setTodos(updated);
     };
 
-    // Enable edit
     const handleEdit = (index) => {
         const updated = [...todos];
         updated[index].isEditing = true;
         setTodos(updated);
     };
 
-    // Save edit
     const handleSave = (index, newText) => {
         const updated = [...todos];
         updated[index].text = newText;
@@ -50,7 +45,6 @@ const TodoApp = () => {
             <div className="todo-card">
                 <h2>Todo App</h2>
 
-                {/* Add Task */}
                 <div className="todo-input-group">
                     <input
                         type="text"
@@ -61,12 +55,10 @@ const TodoApp = () => {
                     <button onClick={handleAdd}>Add</button>
                 </div>
 
-                {/* List */}
                 <ul className="todo-list">
                     {todos.map((item, index) => (
                         <li key={index} className="todo-item">
 
-                            {/* Editing Mode */}
                             {item.isEditing ? (
                                 <>
                                     <input

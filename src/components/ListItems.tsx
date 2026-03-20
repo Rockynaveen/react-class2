@@ -5,7 +5,6 @@ const DynamicList = () => {
     const [item, setItem] = useState("");
     const [list, setList] = useState([]);
 
-    // Add item
     const handleAdd = () => {
         if (item.trim() === "") return;
 
@@ -13,7 +12,7 @@ const DynamicList = () => {
         setItem("");
     };
 
-    // Delete item
+
     const handleDelete = (index) => {
         setList(list.filter((_, i) => i !== index));
     };

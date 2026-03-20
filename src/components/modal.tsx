@@ -4,14 +4,14 @@ import "../style.css";
 const Modal = ({ isOpen, onClose, title, description }) => {
     const modalRef = useRef();
 
-    // Close on outside click
+ 
     const handleOutsideClick = (e) => {
         if (modalRef.current && !modalRef.current.contains(e.target)) {
             onClose();
         }
     };
 
-    // Add event listener
+   
     useEffect(() => {
         if (isOpen) {
             document.addEventListener("mousedown", handleOutsideClick);
